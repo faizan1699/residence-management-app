@@ -1,12 +1,38 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Plus, Edit, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -98,7 +124,8 @@ const StudentsManagement = () => {
       setEditingStudent(null);
       resetForm();
       fetchData();
-    } catch (error: any) {
+    } catch (error) {
+      console.log("asdfghgfds", error.message);
       toast.error(error.message);
     }
   };
@@ -110,7 +137,7 @@ const StudentsManagement = () => {
       if (error) throw error;
       toast.success("Student deleted successfully");
       fetchData();
-    } catch (error: any) {
+    } catch (error) {
       toast.error(error.message);
     }
   };
@@ -146,20 +173,31 @@ const StudentsManagement = () => {
         <div className="flex items-center justify-between">
           <div>
             <CardTitle>Student Management</CardTitle>
-            <CardDescription>Manage student records and room assignments</CardDescription>
+            <CardDescription>
+              Manage student records and room assignments
+            </CardDescription>
           </div>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
-              <Button onClick={() => { setEditingStudent(null); resetForm(); }}>
+              <Button
+                onClick={() => {
+                  setEditingStudent(null);
+                  resetForm();
+                }}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 Add Student
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle>{editingStudent ? "Edit Student" : "Add New Student"}</DialogTitle>
+                <DialogTitle>
+                  {editingStudent ? "Edit Student" : "Add New Student"}
+                </DialogTitle>
                 <DialogDescription>
-                  {editingStudent ? "Update student information" : "Add a new student to the hostel"}
+                  {editingStudent
+                    ? "Update student information"
+                    : "Add a new student to the hostel"}
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -169,7 +207,12 @@ const StudentsManagement = () => {
                     <Input
                       id="roll_number"
                       value={formData.roll_number}
-                      onChange={(e) => setFormData({ ...formData, roll_number: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          roll_number: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
@@ -178,7 +221,9 @@ const StudentsManagement = () => {
                     <Input
                       id="full_name"
                       value={formData.full_name}
-                      onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, full_name: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -188,7 +233,9 @@ const StudentsManagement = () => {
                       id="email"
                       type="email"
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -197,7 +244,9 @@ const StudentsManagement = () => {
                     <Input
                       id="phone"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -206,7 +255,9 @@ const StudentsManagement = () => {
                     <Input
                       id="course"
                       value={formData.course}
-                      onChange={(e) => setFormData({ ...formData, course: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, course: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -218,7 +269,12 @@ const StudentsManagement = () => {
                       min="1"
                       max="5"
                       value={formData.year}
-                      onChange={(e) => setFormData({ ...formData, year: parseInt(e.target.value) })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          year: parseInt(e.target.value),
+                        })
+                      }
                       required
                     />
                   </div>
@@ -226,13 +282,15 @@ const StudentsManagement = () => {
                     <Label htmlFor="room_id">Assign Room</Label>
                     <Select
                       value={formData.room_id}
-                      onValueChange={(value) => setFormData({ ...formData, room_id: value })}
+                      onValueChange={(value) =>
+                        setFormData({ ...formData, room_id: value })
+                      }
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Select a room" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">No Room</SelectItem>
+                        <SelectItem value="room">No Room</SelectItem>
                         {rooms.map((room) => (
                           <SelectItem key={room.id} value={room.id}>
                             Room {room.room_number}
@@ -246,7 +304,12 @@ const StudentsManagement = () => {
                     <Input
                       id="guardian_name"
                       value={formData.guardian_name}
-                      onChange={(e) => setFormData({ ...formData, guardian_name: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          guardian_name: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
@@ -255,7 +318,12 @@ const StudentsManagement = () => {
                     <Input
                       id="guardian_phone"
                       value={formData.guardian_phone}
-                      onChange={(e) => setFormData({ ...formData, guardian_phone: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          guardian_phone: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
@@ -264,7 +332,9 @@ const StudentsManagement = () => {
                     <Input
                       id="address"
                       value={formData.address}
-                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, address: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -294,7 +364,9 @@ const StudentsManagement = () => {
             <TableBody>
               {students.map((student) => (
                 <TableRow key={student.id}>
-                  <TableCell className="font-medium">{student.roll_number}</TableCell>
+                  <TableCell className="font-medium">
+                    {student.roll_number}
+                  </TableCell>
                   <TableCell>{student.full_name}</TableCell>
                   <TableCell>{student.email}</TableCell>
                   <TableCell>{student.course}</TableCell>

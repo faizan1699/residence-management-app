@@ -1,12 +1,38 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Edit } from "lucide-react";
 import { toast } from "sonner";
@@ -54,8 +80,14 @@ const FeesManagement = () => {
   const fetchData = async () => {
     try {
       const [feesData, studentsData] = await Promise.all([
-        supabase.from("fee_payments").select("*").order("due_date", { ascending: false }),
-        supabase.from("students").select("id, roll_number, full_name").order("roll_number"),
+        supabase
+          .from("fee_payments")
+          .select("*")
+          .order("due_date", { ascending: false }),
+        supabase
+          .from("students")
+          .select("id, roll_number, full_name")
+          .order("roll_number"),
       ]);
 
       if (feesData.error) throw feesData.error;
@@ -123,7 +155,9 @@ const FeesManagement = () => {
 
   const getStudentName = (studentId: string) => {
     const student = students.find((s) => s.id === studentId);
-    return student ? `${student.full_name} (${student.roll_number})` : "Unknown";
+    return student
+      ? `${student.full_name} (${student.roll_number})`
+      : "Unknown";
   };
 
   const getStatusColor = (status: FeePayment["status"]) => {
@@ -140,7 +174,9 @@ const FeesManagement = () => {
   };
 
   if (loading) {
-    return <div className="flex justify-center p-8">Loading fee records...</div>;
+    return (
+      <div className="flex justify-center p-8">Loading fee records...</div>
+    );
   }
 
   return (
@@ -149,20 +185,31 @@ const FeesManagement = () => {
         <div className="flex items-center justify-between">
           <div>
             <CardTitle>Fee Management</CardTitle>
-            <CardDescription>Track and manage student fee payments</CardDescription>
+            <CardDescription>
+              Track and manage student fee payments
+            </CardDescription>
           </div>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
-              <Button onClick={() => { setEditingFee(null); resetForm(); }}>
+              <Button
+                onClick={() => {
+                  setEditingFee(null);
+                  resetForm();
+                }}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 Add Fee Record
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader>
-                <DialogTitle>{editingFee ? "Edit Fee Record" : "Add Fee Record"}</DialogTitle>
+                <DialogTitle>
+                  {editingFee ? "Edit Fee Record" : "Add Fee Record"}
+                </DialogTitle>
                 <DialogDescription>
-                  {editingFee ? "Update fee payment details" : "Create a new fee payment record"}
+                  {editingFee
+                    ? "Update fee payment details"
+                    : "Create a new fee payment record"}
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -170,7 +217,9 @@ const FeesManagement = () => {
                   <Label htmlFor="student_id">Student</Label>
                   <Select
                     value={formData.student_id}
-                    onValueChange={(value) => setFormData({ ...formData, student_id: value })}
+                    onValueChange={(value) =>
+                      setFormData({ ...formData, student_id: value })
+                    }
                     required
                   >
                     <SelectTrigger>
@@ -192,7 +241,9 @@ const FeesManagement = () => {
                     type="number"
                     step="0.01"
                     value={formData.amount}
-                    onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, amount: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -202,7 +253,9 @@ const FeesManagement = () => {
                     id="due_date"
                     type="date"
                     value={formData.due_date}
-                    onChange={(e) => setFormData({ ...formData, due_date: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, due_date: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -210,7 +263,9 @@ const FeesManagement = () => {
                   <Label htmlFor="status">Status</Label>
                   <Select
                     value={formData.status}
-                    onValueChange={(value: FeePayment["status"]) => setFormData({ ...formData, status: value })}
+                    onValueChange={(value: FeePayment["status"]) =>
+                      setFormData({ ...formData, status: value })
+                    }
                   >
                     <SelectTrigger>
                       <SelectValue />
@@ -230,7 +285,12 @@ const FeesManagement = () => {
                         id="paid_date"
                         type="date"
                         value={formData.paid_date}
-                        onChange={(e) => setFormData({ ...formData, paid_date: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            paid_date: e.target.value,
+                          })
+                        }
                       />
                     </div>
                     <div className="space-y-2">
@@ -238,7 +298,12 @@ const FeesManagement = () => {
                       <Input
                         id="payment_method"
                         value={formData.payment_method}
-                        onChange={(e) => setFormData({ ...formData, payment_method: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            payment_method: e.target.value,
+                          })
+                        }
                         placeholder="Cash, Card, UPI, etc."
                       />
                     </div>
@@ -247,7 +312,12 @@ const FeesManagement = () => {
                       <Input
                         id="receipt_number"
                         value={formData.receipt_number}
-                        onChange={(e) => setFormData({ ...formData, receipt_number: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            receipt_number: e.target.value,
+                          })
+                        }
                       />
                     </div>
                   </>
@@ -257,7 +327,9 @@ const FeesManagement = () => {
                   <Input
                     id="notes"
                     value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, notes: e.target.value })
+                    }
                     placeholder="Additional notes"
                   />
                 </div>
@@ -286,15 +358,24 @@ const FeesManagement = () => {
               {fees.map((fee) => (
                 <TableRow key={fee.id}>
                   <TableCell>{getStudentName(fee.student_id)}</TableCell>
-                  <TableCell className="font-medium">₹{fee.amount.toFixed(2)}</TableCell>
-                  <TableCell>{format(new Date(fee.due_date), "MMM dd, yyyy")}</TableCell>
+                  <TableCell className="font-medium">
+                    {fee.amount.toFixed(2)}
+                  </TableCell>
                   <TableCell>
-                    <Badge className={getStatusColor(fee.status)} variant="secondary">
+                    {format(new Date(fee.due_date), "dd mmm, yyyy")}
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      className={getStatusColor(fee.status)}
+                      variant="secondary"
+                    >
                       {fee.status}
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    {fee.paid_date ? format(new Date(fee.paid_date), "MMM dd, yyyy") : "-"}
+                    {fee.paid_date
+                      ? format(new Date(fee.paid_date), "MMM dd, yyyy")
+                      : "-"}
                   </TableCell>
                   <TableCell>
                     <Button
